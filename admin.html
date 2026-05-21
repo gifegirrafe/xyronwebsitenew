@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XyronSponsor Admin</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+
+    html{scroll-behavior:smooth;}
+
+    body{
+      background:linear-gradient(to right,#020202,#03110a,#062116,#0a2b1d,#123a29);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      height:68px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 5%;
+      background:linear-gradient(to right,rgba(0,0,0,0.96),rgba(5,25,15,0.95),rgba(8,35,22,0.92));
+      border-bottom:1px solid rgba(0,255,136,0.06);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      animation:slideDown 0.7s ease forwards;
+    }
+
+    .logo-section{display:flex;align-items:center;gap:10px;}
+
+    .logo-icon{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:black;
+      font-size:22px;
+      font-weight:bold;
+      box-shadow:0 0 10px rgba(0,210,111,0.15);
+      transition:0.3s ease;
+    }
+
+    .logo-icon:hover{
+      transform:rotate(-6deg) scale(1.08);
+      box-shadow:0 0 22px rgba(0,210,111,0.35);
+    }
+
+    .logo-text h1{font-size:20px;line-height:1;}
+    .logo-text p{color:#7f7f7f;font-size:11px;margin-top:2px;}
+
+    nav{display:flex;gap:28px;}
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-size:15px;
+      font-weight:600;
+      transition:0.3s ease;
+      position:relative;
+    }
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:#00d26f;
+      transition:0.3s ease;
+      border-radius:10px;
+    }
+
+    nav a:hover::after,
+    nav a.active::after{width:100%;}
+
+    nav a:hover,.active{
+      color:#00d26f;
+      transform:translateY(-2px);
+    }
+
+    .logout-btn{
+      padding:10px 20px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.08);
+      color:white;
+      background:transparent;
+      font-size:14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .logout-btn:hover{
+      background:#00d26f;
+      color:black;
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 10px 25px rgba(0,210,111,0.18);
+    }
+
+    .admin-page{
+      padding:70px 8%;
+      min-height:100vh;
+    }
+
+    .top-area{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:30px;
+      margin-bottom:45px;
+      animation:fadeUp 0.8s ease forwards;
+    }
+
+    .top-area h2{
+      font-size:54px;
+      line-height:1.1;
+      animation:titleZoom 0.9s ease forwards;
+    }
+
+    .top-area h2 span{color:#00d26f;}
+
+    .top-area p{
+      color:#bdbdbd;
+      font-size:18px;
+      margin-top:15px;
+      line-height:1.7;
+      animation:fadeUp 1s ease forwards;
+    }
+
+    .stats-box{
+      min-width:230px;
+      padding:24px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.018);
+      border:1px solid rgba(0,210,111,0.08);
+      text-align:center;
+      animation:softPulse 2.8s infinite;
+      transition:0.3s ease;
+    }
+
+    .stats-box:hover{
+      transform:translateY(-6px);
+      box-shadow:0 14px 30px rgba(0,210,111,0.12);
+    }
+
+    .stats-box h3{
+      font-size:34px;
+      color:#00d26f;
+    }
+
+    .stats-box p{
+      color:#aaa;
+      margin-top:8px;
+    }
+
+    .admin-panel{
+      background:rgba(255,255,255,0.018);
+      border:1px solid rgba(0,210,111,0.08);
+      border-radius:24px;
+      padding:30px;
+      backdrop-filter:blur(8px);
+      animation:fadeUp 0.9s ease forwards;
+      transition:0.3s ease;
+    }
+
+    .panel-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:24px;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .panel-header h3{font-size:26px;}
+
+    .panel-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .view-payouts-btn{
+      text-decoration:none;
+      padding:12px 20px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      color:black;
+      font-weight:bold;
+      transition:0.3s ease;
+    }
+
+    .clear-btn{
+      padding:12px 20px;
+      border:none;
+      border-radius:12px;
+      background:#ff4d4d;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .view-payouts-btn:hover,
+    .clear-btn:hover{
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 10px 25px rgba(0,210,111,0.18);
+    }
+
+    .empty{
+      color:#aaa;
+      padding:24px;
+      border-radius:16px;
+      background:rgba(0,0,0,0.25);
+      border:1px solid rgba(255,255,255,0.05);
+      animation:fadeUp 0.8s ease forwards;
+    }
+
+    .video-list{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .video-card{
+      padding:22px;
+      border-radius:18px;
+      background:rgba(0,0,0,0.25);
+      border:1px solid rgba(255,255,255,0.05);
+      display:grid;
+      grid-template-columns:1fr auto auto;
+      gap:25px;
+      align-items:center;
+      animation:fadeUp 0.8s ease forwards;
+      opacity:0;
+      transition:0.3s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .video-card.no-animation{
+      animation:none !important;
+      opacity:1 !important;
+    }
+
+    .video-card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(120deg,transparent,rgba(0,210,111,0.08),transparent);
+      transition:0.6s;
+      pointer-events:none;
+    }
+
+    .video-card:hover::before{left:100%;}
+
+    .video-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(0,210,111,0.18);
+      box-shadow:0 14px 30px rgba(0,210,111,0.10);
+    }
+
+    .video-card h4{
+      color:#00d26f;
+      font-size:20px;
+      margin-bottom:8px;
+    }
+
+    .video-card p{
+      color:#aaa;
+      font-size:14px;
+      line-height:1.7;
+      word-break:break-all;
+    }
+
+    .card-left{
+      position:relative;
+      z-index:1;
+    }
+
+    .admin-status{
+      min-width:170px;
+      padding:16px;
+      border-radius:16px;
+      background:rgba(0,0,0,0.25);
+      border:1px solid rgba(255,255,255,0.07);
+      text-align:center;
+      transition:0.3s ease;
+      position:relative;
+      z-index:1;
+    }
+
+    .admin-status:hover{transform:scale(1.04);}
+
+    .status-label{
+      color:#aaa;
+      font-size:13px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .status-value{
+      font-size:20px;
+      font-weight:900;
+    }
+
+    .underprocess{color:#ffd166;}
+    .approved{color:#00d26f;}
+    .rejected{color:#ff5c5c;}
+
+    .admin-right{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:16px;
+      position:relative;
+      z-index:1;
+    }
+
+    .video-metrics{
+      display:flex;
+      gap:14px;
+      justify-content:flex-end;
+      align-items:center;
+    }
+
+    .metric-box{
+      min-width:150px;
+      padding:16px;
+      border-radius:16px;
+      background:rgba(0,210,111,0.05);
+      border:1px solid rgba(0,210,111,0.08);
+      text-align:center;
+      transition:0.3s ease;
+    }
+
+    .metric-box:hover{transform:scale(1.04);}
+
+    .metric-label{
+      color:#aaa;
+      font-size:14px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .metric-value{
+      color:#00d26f;
+      font-size:28px;
+      font-weight:900;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .open-btn,.remove-btn,.approve-btn,.reject-btn{
+      text-decoration:none;
+      padding:11px 16px;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:bold;
+      cursor:pointer;
+      border:none;
+      transition:0.3s ease;
+    }
+
+    .open-btn{
+      background:#00d26f;
+      color:black;
+    }
+
+    .approve-btn{
+      background:rgba(0,210,111,0.12);
+      color:#00d26f;
+      border:1px solid rgba(0,210,111,0.25);
+    }
+
+    .reject-btn{
+      background:rgba(255,209,102,0.12);
+      color:#ffd166;
+      border:1px solid rgba(255,209,102,0.25);
+    }
+
+    .remove-btn{
+      background:rgba(255,77,77,0.12);
+      color:#ff7070;
+      border:1px solid rgba(255,77,77,0.25);
+    }
+
+    .open-btn:hover,
+    .remove-btn:hover,
+    .approve-btn:hover,
+    .reject-btn:hover{
+      transform:translateY(-3px) scale(1.04);
+    }
+
+    @keyframes slideDown{
+      from{opacity:0;transform:translateY(-20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(28px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    @keyframes titleZoom{
+      from{opacity:0;transform:scale(0.92);}
+      to{opacity:1;transform:scale(1);}
+    }
+
+    @keyframes softPulse{
+      0%{transform:scale(1);box-shadow:0 0 0 rgba(0,210,111,0);}
+      50%{transform:scale(1.03);box-shadow:0 0 18px rgba(0,210,111,0.14);}
+      100%{transform:scale(1);box-shadow:0 0 0 rgba(0,210,111,0);}
+    }
+
+    @media(max-width:900px){
+      header{
+        height:auto;
+        flex-direction:column;
+        padding:18px;
+        gap:16px;
+      }
+
+      nav{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:16px;
+      }
+
+      .top-area{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .top-area h2{font-size:38px;}
+
+      .video-card{
+        grid-template-columns:1fr;
+      }
+
+      .admin-right{
+        align-items:flex-start;
+      }
+
+      .video-metrics,.actions{
+        justify-content:flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo-section">
+      <div class="logo-icon">X</div>
+
+      <div class="logo-text">
+        <h1>XYRONSPONSOR</h1>
+        <p>Admin Control Panel</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Creator Dashboard</a>
+      <a href="payments.html">Payments</a>
+      <a href="admin.html" class="active">Admin</a>
+    </nav>
+
+    <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+
+  </header>
+
+  <section class="admin-page">
+
+    <div class="top-area">
+      <div>
+        <h2>
+          Admin <span>Dashboard</span>
+        </h2>
+
+        <p>
+          View creator submissions, approve or reject clips, and open payout requests separately.
+        </p>
+      </div>
+
+      <div class="stats-box">
+        <h3 id="totalVideos">0</h3>
+        <p>Total Submitted Videos</p>
+      </div>
+    </div>
+
+    <div class="admin-panel">
+
+      <div class="panel-header">
+        <h3>Creator Video Submissions</h3>
+
+        <div class="panel-actions">
+          <a href="adminpayout.html" class="view-payouts-btn">
+            See Payout Requests
+          </a>
+
+          <button class="clear-btn" onclick="clearAllVideos()">
+            Clear All Videos
+          </button>
+        </div>
+      </div>
+
+      <div class="video-list" id="videoList"></div>
+
+    </div>
+
+  </section>
+
+  <script>
+    let videos = JSON.parse(localStorage.getItem("submittedClips")) || [];
+
+    function getStatusClass(status){
+      if(status === "Approved"){
+        return "approved";
+      }
+
+      if(status === "Rejected"){
+        return "rejected";
+      }
+
+      return "underprocess";
+    }
+
+    function showVideos(animateCards){
+      videos = JSON.parse(localStorage.getItem("submittedClips")) || [];
+
+      let videoList = document.getElementById("videoList");
+      let totalVideos = document.getElementById("totalVideos");
+
+      videoList.innerHTML = "";
+      totalVideos.textContent = videos.length;
+
+      if(videos.length === 0){
+        videoList.innerHTML = `
+          <div class="empty">
+            No creator videos have been submitted yet.
+          </div>
+        `;
+        return;
+      }
+
+      videos.forEach(function(video, index){
+        let views = Number(video.views || 0);
+        let earnings = video.earnings || "0.00";
+        let status = video.status || "Under Process";
+        let statusClass = getStatusClass(status);
+
+        let payoutText = video.payoutRequested === true
+        ? "Payout Requested"
+        : "Not Requested";
+
+        let card = document.createElement("div");
+
+        if(animateCards === true){
+          card.className = "video-card";
+          card.style.animationDelay = `${index * 0.12}s`;
+        } else {
+          card.className = "video-card no-animation";
+        }
+
+        card.innerHTML = `
+          <div class="card-left">
+            <h4>${video.campaign || "Starpets Sponsor"}</h4>
+            <p><strong>Creator:</strong> ${video.creatorName || "Unknown Creator"}</p>
+            <p><strong>Platform:</strong> ${video.platform || "YouTube Shorts"}</p>
+            <p><strong>Video Link:</strong> ${video.link}</p>
+            <p><strong>Payout:</strong> ${payoutText}</p>
+          </div>
+
+          <div class="admin-status">
+            <div class="status-label">Status</div>
+            <div class="status-value ${statusClass}">${status}</div>
+          </div>
+
+          <div class="admin-right">
+
+            <div class="video-metrics">
+              <div class="metric-box">
+                <div class="metric-label">Views</div>
+                <div class="metric-value">${views.toLocaleString()}</div>
+              </div>
+
+              <div class="metric-box">
+                <div class="metric-label">Earnings</div>
+                <div class="metric-value">$${earnings}</div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <a href="${video.link}" target="_blank" class="open-btn">Open</a>
+
+              <button class="approve-btn" onclick="approveVideo(${index})">
+                Approve
+              </button>
+
+              <button class="reject-btn" onclick="rejectVideo(${index})">
+                Reject
+              </button>
+
+              <button class="remove-btn" onclick="removeVideo(${index})">
+                Remove
+              </button>
+            </div>
+
+          </div>
+        `;
+
+        videoList.appendChild(card);
+      });
+    }
+
+    function approveVideo(index){
+      videos[index].status = "Approved";
+      localStorage.setItem("submittedClips", JSON.stringify(videos));
+      showVideos(false);
+    }
+
+    function rejectVideo(index){
+      videos[index].status = "Rejected";
+      localStorage.setItem("submittedClips", JSON.stringify(videos));
+      showVideos(false);
+    }
+
+    function removeVideo(index){
+      videos.splice(index, 1);
+      localStorage.setItem("submittedClips", JSON.stringify(videos));
+      showVideos(false);
+    }
+
+    function clearAllVideos(){
+      if(confirm("Are you sure you want to remove all submitted videos?")){
+        videos = [];
+        localStorage.setItem("submittedClips", JSON.stringify(videos));
+        showVideos(false);
+      }
+    }
+
+    function logoutAdmin(){
+      window.location.href = "creatorlogin.html";
+    }
+
+    showVideos(true);
+  </script>
+
+</body>
+</html>

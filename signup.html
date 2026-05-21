@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XyronSponsor Sign Up</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#020202,#03110a,#082b19,#020202);
+      color:white;
+      overflow:hidden;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:absolute;
+      width:430px;
+      height:430px;
+      border-radius:50%;
+      background:rgba(0,210,111,0.08);
+      filter:blur(85px);
+      top:12%;
+      right:-140px;
+      animation:floatGlow 6s ease-in-out infinite;
+    }
+
+    body::after{
+      content:"";
+      position:absolute;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:rgba(0,210,111,0.045);
+      filter:blur(75px);
+      bottom:10%;
+      left:-120px;
+      animation:floatGlow 7s ease-in-out infinite reverse;
+    }
+
+    .box{
+      width:420px;
+      padding:42px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.035);
+      border:1px solid rgba(0,210,111,0.12);
+      box-shadow:0 0 35px rgba(0,210,111,0.12);
+      backdrop-filter:blur(10px);
+      text-align:center;
+      position:relative;
+      z-index:1;
+      overflow:hidden;
+      animation:fadeUp 0.8s ease forwards;
+      transition:0.3s ease;
+    }
+
+    .box::before{
+      content:"";
+      position:absolute;
+      top:-50%;
+      left:-50%;
+      width:200%;
+      height:200%;
+      background:radial-gradient(circle,rgba(0,210,111,0.10),transparent 45%);
+      opacity:0;
+      transition:0.4s ease;
+    }
+
+    .box:hover::before{
+      opacity:1;
+      transform:scale(1.08);
+    }
+
+    .box:hover{
+      transform:translateY(-5px);
+      border-color:rgba(0,210,111,0.20);
+      box-shadow:0 18px 40px rgba(0,210,111,0.12);
+    }
+
+    .logo{
+      width:72px;
+      height:72px;
+      margin:0 auto 25px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      color:black;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:36px;
+      font-weight:bold;
+      position:relative;
+      z-index:1;
+      transition:0.3s ease;
+      animation:softPulse 2.8s infinite;
+    }
+
+    .logo:hover{
+      transform:rotate(-6deg) scale(1.08);
+      box-shadow:0 0 25px rgba(0,210,111,0.35);
+    }
+
+    h1{
+      font-size:42px;
+      margin-bottom:12px;
+      position:relative;
+      z-index:1;
+      animation:titleZoom 0.9s ease forwards;
+    }
+
+    .subtitle{
+      color:#aaa;
+      font-size:16px;
+      margin-bottom:35px;
+      position:relative;
+      z-index:1;
+      animation:fadeUp 1s ease forwards;
+      animation-delay:0.15s;
+      opacity:0;
+    }
+
+    .input-group{
+      text-align:left;
+      margin-bottom:22px;
+      position:relative;
+      z-index:1;
+      animation:fadeUp 0.8s ease forwards;
+      opacity:0;
+    }
+
+    .input-group:nth-child(1){
+      animation-delay:0.2s;
+    }
+
+    .input-group:nth-child(2){
+      animation-delay:0.3s;
+    }
+
+    .input-group:nth-child(3){
+      animation-delay:0.4s;
+    }
+
+    label{
+      display:block;
+      color:#bdbdbd;
+      font-size:15px;
+      margin-bottom:9px;
+      transition:0.3s ease;
+    }
+
+    input{
+      width:100%;
+      padding:16px 18px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:#050505;
+      color:white;
+      font-size:16px;
+      outline:none;
+      transition:0.3s ease;
+    }
+
+    input:focus{
+      border-color:#00d26f;
+      box-shadow:0 0 16px rgba(0,210,111,0.16);
+      transform:translateY(-2px);
+    }
+
+    .input-group:focus-within label{
+      color:#00d26f;
+    }
+
+    button{
+      width:100%;
+      padding:16px;
+      margin-top:12px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      color:black;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+      position:relative;
+      z-index:1;
+      overflow:hidden;
+      transition:0.3s ease;
+      animation:buttonGlow 2.8s infinite;
+    }
+
+    button::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,0.35),transparent);
+      transition:0.6s;
+    }
+
+    button:hover::before{
+      left:100%;
+    }
+
+    button:hover{
+      transform:translateY(-4px) scale(1.03);
+      box-shadow:0 14px 30px rgba(0,210,111,0.25);
+    }
+
+    .bottom-text{
+      margin-top:26px;
+      color:#9d9d9d;
+      font-size:15px;
+      position:relative;
+      z-index:1;
+      animation:fadeUp 0.8s ease forwards;
+      animation-delay:0.55s;
+      opacity:0;
+    }
+
+    .bottom-text a{
+      color:#00d26f;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s ease;
+      position:relative;
+    }
+
+    .bottom-text a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-4px;
+      width:0%;
+      height:2px;
+      background:#00d26f;
+      transition:0.3s ease;
+      border-radius:10px;
+    }
+
+    .bottom-text a:hover::after{
+      width:100%;
+    }
+
+    .bottom-text a:hover{
+      color:#20ff9a;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(28px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes titleZoom{
+      from{
+        opacity:0;
+        transform:scale(0.92);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @keyframes softPulse{
+      0%{
+        transform:scale(1);
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+
+      50%{
+        transform:scale(1.04);
+        box-shadow:0 0 22px rgba(0,210,111,0.20);
+      }
+
+      100%{
+        transform:scale(1);
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+    }
+
+    @keyframes buttonGlow{
+      0%{
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+
+      50%{
+        box-shadow:0 0 24px rgba(0,210,111,0.20);
+      }
+
+      100%{
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+    }
+
+    @keyframes floatGlow{
+      0%{
+        transform:translateY(0) scale(1);
+      }
+
+      50%{
+        transform:translateY(-25px) scale(1.08);
+      }
+
+      100%{
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    @media(max-width:500px){
+      body{
+        overflow:auto;
+        padding:20px 0;
+      }
+
+      .box{
+        width:90%;
+        padding:30px;
+      }
+
+      h1{
+        font-size:34px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <div class="logo">X</div>
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">Join XyronSponsor as a creator</p>
+
+    <form onsubmit="signupUser(event)">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-group">
+        <label>Create Password</label>
+        <input type="password" id="password" placeholder="Create password" required>
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p class="bottom-text">
+      Already have an account?
+      <a href="creatorlogin.html">Login</a>
+    </p>
+  </div>
+
+  <script>
+    function signupUser(event){
+      event.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim().toLowerCase();
+      let password = document.getElementById("password").value.trim();
+
+      let users = JSON.parse(localStorage.getItem("xyronUsers")) || [];
+
+      let existingUser = users.find(user => user.email === email);
+
+      if(existingUser){
+        alert("Account already exists. Please login.");
+        window.location.href = "creatorlogin.html";
+        return;
+      }
+
+      users.push({
+        name: name,
+        email: email,
+        password: password
+      });
+
+      localStorage.setItem("xyronUsers", JSON.stringify(users));
+
+      alert("Account created successfully! Please login.");
+      window.location.href = "creatorlogin.html";
+    }
+  </script>
+
+</body>
+</html>

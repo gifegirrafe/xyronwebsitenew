@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>XyronSponsor</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:linear-gradient(to right,#020202 0%,#03110a 25%,#062116 55%,#0a2b1d 75%,#123a29 100%);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      height:68px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 5%;
+      background:linear-gradient(to right,rgba(0,0,0,0.96),rgba(5,25,15,0.95),rgba(8,35,22,0.92));
+      border-bottom:1px solid rgba(0,255,136,0.06);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      animation:slideDown 0.7s ease forwards;
+    }
+
+    .logo-section{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo-icon{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:black;
+      font-size:22px;
+      font-weight:bold;
+      box-shadow:0 0 10px rgba(0,210,111,0.15);
+      transition:0.3s ease;
+    }
+
+    .logo-icon:hover{
+      transform:rotate(-6deg) scale(1.08);
+      box-shadow:0 0 22px rgba(0,210,111,0.35);
+    }
+
+    .logo-text h1{
+      font-size:20px;
+      line-height:1;
+      letter-spacing:0.5px;
+    }
+
+    .logo-text p{
+      color:#7f7f7f;
+      font-size:11px;
+      margin-top:2px;
+    }
+
+    nav{
+      display:flex;
+      gap:28px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-size:15px;
+      font-weight:600;
+      transition:0.3s ease;
+      position:relative;
+    }
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:#00d26f;
+      transition:0.3s ease;
+      border-radius:10px;
+    }
+
+    nav a:hover::after,
+    nav a.active::after{
+      width:100%;
+    }
+
+    nav a:hover,
+    .active{
+      color:#00d26f;
+      transform:translateY(-2px);
+    }
+
+    .login-btn,
+    .logout-btn{
+      text-decoration:none;
+      padding:10px 20px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:transparent;
+      color:white;
+      font-size:14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .login-btn:hover,
+    .logout-btn:hover{
+      background:#00d26f;
+      color:black;
+      border-color:#00d26f;
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 10px 25px rgba(0,210,111,0.18);
+    }
+
+    .user-area{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .welcome-text{
+      color:#00d26f;
+      font-size:14px;
+      font-weight:bold;
+      animation:fadeIn 0.7s ease forwards;
+    }
+
+    .hero{
+      min-height:88vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px 20px 80px;
+      background:linear-gradient(to right,rgba(0,0,0,0.15),rgba(0,210,111,0.03));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      width:420px;
+      height:420px;
+      border-radius:50%;
+      background:rgba(0,210,111,0.06);
+      filter:blur(80px);
+      top:20%;
+      right:-160px;
+      animation:floatGlow 6s ease-in-out infinite;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:300px;
+      height:300px;
+      border-radius:50%;
+      background:rgba(0,210,111,0.035);
+      filter:blur(70px);
+      bottom:10%;
+      left:-120px;
+      animation:floatGlow 7s ease-in-out infinite reverse;
+    }
+
+    .hero-content{
+      max-width:760px;
+      position:relative;
+      z-index:1;
+      animation:fadeUp 0.8s ease forwards;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 20px;
+      border-radius:30px;
+      border:1px solid rgba(0,210,111,0.16);
+      background:rgba(0,210,111,0.03);
+      color:#00d26f;
+      font-size:14px;
+      margin-bottom:24px;
+      animation:softPulse 2.8s infinite;
+    }
+
+    .hero h2{
+      font-size:58px;
+      line-height:1.1;
+      margin-bottom:22px;
+      animation:titleZoom 0.9s ease forwards;
+    }
+
+    .hero h2 span{
+      color:#00d26f;
+    }
+
+    .hero p{
+      color:#bdbdbd;
+      font-size:19px;
+      line-height:1.7;
+      margin-bottom:34px;
+      animation:fadeUp 1s ease forwards;
+      animation-delay:0.2s;
+      opacity:0;
+    }
+
+    .main-btn{
+      display:inline-block;
+      text-decoration:none;
+      background:linear-gradient(135deg,#00d26f,#00994f);
+      color:black;
+      padding:14px 28px;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:bold;
+      transition:0.3s ease;
+      animation:buttonGlow 2.8s infinite;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .main-btn::before,
+    .request-btn::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,0.35),transparent);
+      transition:0.6s;
+    }
+
+    .main-btn:hover::before,
+    .request-btn:hover::before{
+      left:100%;
+    }
+
+    .main-btn:hover{
+      transform:translateY(-4px) scale(1.05);
+      box-shadow:0 14px 30px rgba(0,210,111,0.25);
+    }
+
+    .separator{
+      width:88%;
+      height:1px;
+      margin:auto;
+      background:linear-gradient(to right,transparent,rgba(0,210,111,0.12),transparent);
+      animation:lineGlow 3s ease-in-out infinite;
+    }
+
+    .how-section{
+      padding:90px 8%;
+      text-align:center;
+      animation:fadeUp 0.9s ease forwards;
+    }
+
+    .how-section h2{
+      font-size:34px;
+      margin-bottom:12px;
+    }
+
+    .section-text{
+      color:#a9a9a9;
+      font-size:16px;
+      margin-bottom:50px;
+    }
+
+    .cards-container{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:18px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.015);
+      border-radius:18px;
+      padding:28px;
+      text-align:left;
+      border:1px solid rgba(0,210,111,0.05);
+      transition:0.3s ease;
+      backdrop-filter:blur(6px);
+      animation:fadeUp 0.8s ease forwards;
+      opacity:0;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:nth-child(1){
+      animation-delay:0.1s;
+    }
+
+    .card:nth-child(2){
+      animation-delay:0.2s;
+    }
+
+    .card:nth-child(3){
+      animation-delay:0.3s;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(120deg,transparent,rgba(0,210,111,0.08),transparent);
+      transition:0.6s;
+    }
+
+    .card:hover::before{
+      left:100%;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(0,210,111,0.18);
+      box-shadow:0 14px 30px rgba(0,210,111,0.10);
+      background:rgba(0,210,111,0.025);
+    }
+
+    .card h3{
+      margin:18px 0 12px;
+      font-size:20px;
+      color:white;
+    }
+
+    .card p{
+      color:#aaaaaa;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .icon{
+      width:38px;
+      height:38px;
+      border-radius:10px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:rgba(0,210,111,0.06);
+      color:#00d26f;
+      font-weight:bold;
+      font-size:16px;
+      transition:0.3s ease;
+      animation:iconFloat 3s ease-in-out infinite;
+    }
+
+    .card:nth-child(2) .icon{
+      animation-delay:0.4s;
+    }
+
+    .card:nth-child(3) .icon{
+      animation-delay:0.8s;
+    }
+
+    .card:hover .icon{
+      transform:scale(1.12) rotate(-4deg);
+      background:rgba(0,210,111,0.12);
+      box-shadow:0 0 18px rgba(0,210,111,0.18);
+    }
+
+    .blue{
+      background:rgba(0,140,255,0.08);
+      color:#53a7ff;
+    }
+
+    .small-card{
+      grid-column:1/2;
+    }
+
+    .big-card{
+      grid-column:2/3;
+      grid-row:2/3;
+      border-radius:18px;
+      padding:30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      text-align:left;
+      border:1px solid rgba(0,210,111,0.06);
+      background:linear-gradient(to right,rgba(0,210,111,0.04),rgba(0,210,111,0.10));
+      transition:0.3s ease;
+      animation:fadeUp 0.8s ease forwards;
+      animation-delay:0.4s;
+      opacity:0;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .big-card::before{
+      content:"";
+      position:absolute;
+      top:-50%;
+      left:-50%;
+      width:200%;
+      height:200%;
+      background:radial-gradient(circle,rgba(0,210,111,0.10),transparent 45%);
+      opacity:0;
+      transition:0.4s;
+    }
+
+    .big-card:hover::before{
+      opacity:1;
+      transform:scale(1.08);
+    }
+
+    .big-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(0,210,111,0.18);
+      box-shadow:0 14px 30px rgba(0,210,111,0.10);
+    }
+
+    .big-card h3{
+      font-size:24px;
+      margin-bottom:8px;
+      position:relative;
+      z-index:1;
+    }
+
+    .big-card p{
+      color:#c8ffe0;
+      font-size:14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .request-btn{
+      text-decoration:none;
+      background:#00d26f;
+      color:black;
+      padding:12px 20px;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:bold;
+      transition:0.3s ease;
+      position:relative;
+      overflow:hidden;
+      z-index:1;
+    }
+
+    .request-btn:hover{
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 10px 25px rgba(0,210,111,0.18);
+    }
+
+    @keyframes slideDown{
+      from{
+        opacity:0;
+        transform:translateY(-20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(28px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+      }
+
+      to{
+        opacity:1;
+      }
+    }
+
+    @keyframes titleZoom{
+      from{
+        opacity:0;
+        transform:scale(0.92);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @keyframes buttonGlow{
+      0%{
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+
+      50%{
+        box-shadow:0 0 24px rgba(0,210,111,0.20);
+      }
+
+      100%{
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+    }
+
+    @keyframes softPulse{
+      0%{
+        transform:scale(1);
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+
+      50%{
+        transform:scale(1.03);
+        box-shadow:0 0 18px rgba(0,210,111,0.14);
+      }
+
+      100%{
+        transform:scale(1);
+        box-shadow:0 0 0 rgba(0,210,111,0);
+      }
+    }
+
+    @keyframes floatGlow{
+      0%{
+        transform:translateY(0) scale(1);
+      }
+
+      50%{
+        transform:translateY(-25px) scale(1.08);
+      }
+
+      100%{
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    @keyframes iconFloat{
+      0%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-6px);
+      }
+
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes lineGlow{
+      0%{
+        opacity:0.35;
+      }
+
+      50%{
+        opacity:1;
+      }
+
+      100%{
+        opacity:0.35;
+      }
+    }
+
+    @media(max-width:900px){
+      header{
+        flex-direction:column;
+        height:auto;
+        padding:18px;
+        gap:16px;
+      }
+
+      nav{
+        gap:16px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h2{
+        font-size:40px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .logo-text h1{
+        font-size:18px;
+      }
+
+      .cards-container{
+        grid-template-columns:1fr;
+      }
+
+      .big-card{
+        grid-column:auto;
+        grid-row:auto;
+        flex-direction:column;
+        gap:20px;
+        text-align:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo-section">
+      <div class="logo-icon">X</div>
+
+      <div class="logo-text">
+        <h1>XYRONSPONSOR</h1>
+        <p>Creator Sponsorship Platform</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="xyronsponsorfaq.html">FAQ</a>
+      <a href="payments.html">Payments</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <div id="authArea"></div>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="tag">
+        ⚡ Now accepting creators
+      </div>
+
+      <h2>
+        Turn your clips into
+        <span>real revenue</span>
+      </h2>
+
+      <p>
+        Join exclusive campaigns, upload your best clips,
+        and start earning through creator sponsorships.
+      </p>
+
+      <a href="campaigns.html" class="main-btn">
+        Explore Campaigns
+      </a>
+
+    </div>
+
+  </section>
+
+  <div class="separator"></div>
+
+  <section class="how-section">
+
+    <h2>How XyronSponsor Works</h2>
+
+    <p class="section-text">
+      A simple process designed to help creators grow and earn through sponsorship campaigns.
+    </p>
+
+    <div class="cards-container">
+
+      <div class="card">
+        <div class="icon">▶</div>
+        <h3>1. Join Campaigns</h3>
+        <p>
+          Browse active brand campaigns and choose opportunities that match your audience and content style.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">$</div>
+        <h3>2. Earn Per View</h3>
+        <p>
+          Upload your content and get rewarded based on the engagement and views your clips generate.
+        </p>
+      </div>
+
+      <div class="card small-card">
+        <div class="icon blue">⌘</div>
+        <h3>3. Get Paid</h3>
+        <p>
+          Track your earnings easily through your creator dashboard and receive secure payouts.
+        </p>
+      </div>
+
+      <div class="big-card">
+        <div>
+          <h3>Ready to start earning?</h3>
+          <p>
+            Join our creator community and start monetizing your content today.
+          </p>
+        </div>
+
+        <a href="creatorlogin.html" class="request-btn">
+          Request Access
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+    let authArea = document.getElementById("authArea");
+
+    let loggedIn = localStorage.getItem("xyronLoggedIn");
+    let creatorName = localStorage.getItem("xyronCurrentName");
+
+    if(loggedIn === "true"){
+      authArea.innerHTML = `
+        <div class="user-area">
+          <span class="welcome-text">${creatorName}</span>
+          <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+      `;
+    } else {
+      authArea.innerHTML = `
+        <a href="creatorlogin.html" class="login-btn">
+          Creator Login
+        </a>
+      `;
+    }
+
+    function logoutUser(){
+      localStorage.removeItem("xyronLoggedIn");
+      localStorage.removeItem("xyronCurrentUser");
+      localStorage.removeItem("xyronCurrentName");
+
+      window.location.reload();
+    }
+  </script>
+
+</body>
+</html>

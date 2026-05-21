@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Payout Requests</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(to right,#020202,#03110a,#062116,#0a2b1d,#123a29);
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+header{
+width:100%;
+height:68px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 5%;
+background:linear-gradient(to right,rgba(0,0,0,0.96),rgba(5,25,15,0.95),rgba(8,35,22,0.92));
+border-bottom:1px solid rgba(0,255,136,0.06);
+position:sticky;
+top:0;
+z-index:1000;
+backdrop-filter:blur(10px);
+animation:slideDown 0.7s ease forwards;
+}
+
+.logo-section{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-icon{
+width:42px;
+height:42px;
+border-radius:12px;
+background:linear-gradient(135deg,#00d26f,#00994f);
+display:flex;
+justify-content:center;
+align-items:center;
+color:black;
+font-size:22px;
+font-weight:bold;
+box-shadow:0 0 10px rgba(0,210,111,0.15);
+transition:0.3s ease;
+}
+
+.logo-icon:hover{
+transform:rotate(-6deg) scale(1.08);
+box-shadow:0 0 22px rgba(0,210,111,0.35);
+}
+
+.logo-text h1{
+font-size:20px;
+line-height:1;
+letter-spacing:0.5px;
+}
+
+.logo-text p{
+color:#7f7f7f;
+font-size:11px;
+margin-top:2px;
+}
+
+nav{
+display:flex;
+gap:28px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:15px;
+font-weight:600;
+transition:0.3s ease;
+position:relative;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+width:0%;
+height:2px;
+background:#00d26f;
+transition:0.3s ease;
+border-radius:10px;
+}
+
+nav a:hover::after,
+nav a.active::after{
+width:100%;
+}
+
+nav a:hover,
+.active{
+color:#00d26f;
+transform:translateY(-2px);
+}
+
+/* PAGE */
+
+.page{
+padding:70px 8%;
+min-height:100vh;
+}
+
+.page-title{
+margin-bottom:40px;
+animation:fadeUp 0.8s ease forwards;
+}
+
+.page-title h2{
+font-size:56px;
+line-height:1.1;
+animation:titleZoom 0.9s ease forwards;
+}
+
+.page-title span{
+color:#00d26f;
+}
+
+.page-title p{
+margin-top:16px;
+color:#aaa;
+font-size:17px;
+line-height:1.7;
+animation:fadeUp 1s ease forwards;
+}
+
+/* PANEL */
+
+.panel{
+background:rgba(255,255,255,0.018);
+border:1px solid rgba(0,210,111,0.08);
+border-radius:26px;
+padding:30px;
+backdrop-filter:blur(8px);
+animation:fadeUp 0.9s ease forwards;
+transition:0.3s ease;
+}
+
+.panel:hover{
+border-color:rgba(0,210,111,0.14);
+box-shadow:0 14px 30px rgba(0,210,111,0.07);
+}
+
+.panel-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.panel-top h3{
+font-size:28px;
+}
+
+.clear-btn{
+padding:13px 22px;
+border:none;
+border-radius:12px;
+background:#ff4d4d;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s ease;
+}
+
+.clear-btn:hover{
+transform:translateY(-3px) scale(1.04);
+box-shadow:0 10px 25px rgba(255,77,77,0.18);
+}
+
+/* LIST */
+
+.payout-list{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.empty{
+padding:22px;
+border-radius:18px;
+background:rgba(0,0,0,0.25);
+border:1px solid rgba(255,255,255,0.05);
+color:#aaa;
+animation:fadeUp 0.8s ease forwards;
+}
+
+/* CARD */
+
+.payout-card{
+padding:24px;
+border-radius:22px;
+background:rgba(0,0,0,0.25);
+border:1px solid rgba(255,255,255,0.05);
+display:grid;
+grid-template-columns:1fr auto;
+gap:25px;
+align-items:center;
+animation:fadeUp 0.8s ease forwards;
+opacity:0;
+transition:0.3s ease;
+position:relative;
+overflow:hidden;
+}
+
+.payout-card.no-animation{
+animation:none !important;
+opacity:1 !important;
+}
+
+.payout-card::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(0,210,111,0.08),transparent);
+transition:0.6s;
+pointer-events:none;
+}
+
+.payout-card:hover::before{
+left:100%;
+}
+
+.payout-card:hover{
+transform:translateY(-6px);
+border-color:rgba(0,210,111,0.18);
+box-shadow:0 14px 30px rgba(0,210,111,0.10);
+}
+
+.card-left{
+position:relative;
+z-index:1;
+}
+
+.payout-card h4{
+color:#00d26f;
+font-size:28px;
+margin-bottom:14px;
+}
+
+.payout-card p{
+color:#aaa;
+font-size:15px;
+line-height:1.7;
+word-break:break-all;
+margin-top:5px;
+}
+
+.video-box{
+margin-top:18px;
+padding:16px;
+border-radius:16px;
+background:rgba(255,255,255,0.02);
+border:1px solid rgba(255,255,255,0.05);
+transition:0.3s ease;
+}
+
+.video-box:hover{
+background:rgba(0,210,111,0.035);
+border-color:rgba(0,210,111,0.12);
+}
+
+.video-box strong{
+color:white;
+}
+
+.right-side{
+display:flex;
+flex-direction:column;
+align-items:flex-end;
+gap:18px;
+position:relative;
+z-index:1;
+}
+
+.metrics{
+display:flex;
+gap:14px;
+}
+
+.metric{
+min-width:160px;
+padding:18px;
+border-radius:18px;
+background:rgba(0,210,111,0.05);
+border:1px solid rgba(0,210,111,0.08);
+text-align:center;
+transition:0.3s ease;
+}
+
+.metric:hover{
+transform:scale(1.04);
+}
+
+.metric-label{
+color:#aaa;
+font-size:14px;
+margin-bottom:8px;
+font-weight:bold;
+}
+
+.metric-value{
+font-size:34px;
+font-weight:900;
+color:#00d26f;
+}
+
+/* STATUS */
+
+.pending{
+color:#ffd166;
+}
+
+.approved{
+color:#00d26f;
+}
+
+.rejected{
+color:#ff7070;
+}
+
+.paid{
+color:#53a7ff;
+}
+
+/* BUTTONS */
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+.approve-btn,
+.reject-btn,
+.paid-btn,
+.remove-btn{
+padding:12px 18px;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s ease;
+}
+
+.approve-btn{
+background:rgba(0,210,111,0.12);
+color:#00d26f;
+border:1px solid rgba(0,210,111,0.25);
+}
+
+.reject-btn{
+background:rgba(255,209,102,0.12);
+color:#ffd166;
+border:1px solid rgba(255,209,102,0.25);
+}
+
+.paid-btn{
+background:rgba(83,167,255,0.12);
+color:#53a7ff;
+border:1px solid rgba(83,167,255,0.25);
+}
+
+.remove-btn{
+background:rgba(255,77,77,0.12);
+color:#ff7070;
+border:1px solid rgba(255,77,77,0.25);
+}
+
+.approve-btn:hover,
+.reject-btn:hover,
+.paid-btn:hover,
+.remove-btn:hover{
+transform:translateY(-3px) scale(1.04);
+}
+
+/* ANIMATIONS */
+
+@keyframes slideDown{
+from{
+opacity:0;
+transform:translateY(-20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(28px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes titleZoom{
+from{
+opacity:0;
+transform:scale(0.92);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+header{
+height:auto;
+flex-direction:column;
+padding:18px;
+gap:16px;
+}
+
+nav{
+flex-wrap:wrap;
+justify-content:center;
+gap:16px;
+}
+
+.page-title h2{
+font-size:40px;
+}
+
+.payout-card{
+grid-template-columns:1fr;
+}
+
+.right-side{
+align-items:flex-start;
+}
+
+.metrics,
+.actions{
+justify-content:flex-start;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo-section">
+
+<div class="logo-icon">
+X
+</div>
+
+<div class="logo-text">
+<h1>XYRONSPONSOR</h1>
+<p>Admin Payout Manager</p>
+</div>
+
+</div>
+
+<nav>
+<a href="admin.html">Admin</a>
+<a href="adminpayout.html" class="active">Payout Requests</a>
+</nav>
+
+</header>
+
+<section class="page">
+
+<div class="page-title">
+
+<h2>
+Payout <span>Requests</span>
+</h2>
+
+<p>
+Review creator payout requests, approve or reject them,
+and mark completed payments.
+</p>
+
+</div>
+
+<div class="panel">
+
+<div class="panel-top">
+
+<h3>Creator Payout Requests</h3>
+
+<button class="clear-btn" onclick="clearAllPayouts()">
+Clear All Requests
+</button>
+
+</div>
+
+<div class="payout-list" id="payoutList"></div>
+
+</div>
+
+</section>
+
+<script>
+
+let payoutRequests =
+JSON.parse(localStorage.getItem("payoutRequests")) || [];
+
+function getStatusClass(status){
+
+if(status === "Approved"){
+return "approved";
+}
+
+if(status === "Rejected"){
+return "rejected";
+}
+
+if(status === "Paid"){
+return "paid";
+}
+
+return "pending";
+}
+
+function showPayouts(animateCards){
+
+payoutRequests =
+JSON.parse(localStorage.getItem("payoutRequests")) || [];
+
+let payoutList =
+document.getElementById("payoutList");
+
+payoutList.innerHTML = "";
+
+if(payoutRequests.length === 0){
+
+payoutList.innerHTML = `
+<div class="empty">
+No payout requests yet.
+</div>
+`;
+
+return;
+}
+
+payoutRequests.forEach(function(request,index){
+
+let videosHTML = "";
+
+request.videos.forEach(function(video,videoIndex){
+
+videosHTML += `
+<p>
+<strong>Video ${videoIndex + 1}:</strong>
+${video.link}
+</p>
+`;
+
+});
+
+let statusClass =
+getStatusClass(request.status);
+
+let card =
+document.createElement("div");
+
+if(animateCards === true){
+card.className = "payout-card";
+card.style.animationDelay = `${index * 0.12}s`;
+} else {
+card.className = "payout-card no-animation";
+}
+
+card.innerHTML = `
+<div class="card-left">
+
+<h4>${request.creatorName}</h4>
+
+<p><strong>Email:</strong> ${request.creatorEmail}</p>
+
+<p><strong>Method:</strong> ${request.method}</p>
+
+<p><strong>Address:</strong> ${request.address}</p>
+
+<p><strong>Date:</strong> ${request.date}</p>
+
+<div class="video-box">
+${videosHTML}
+</div>
+
+</div>
+
+<div class="right-side">
+
+<div class="metrics">
+
+<div class="metric">
+<div class="metric-label">Amount</div>
+<div class="metric-value">$${request.amount}</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">Status</div>
+<div class="metric-value ${statusClass}">
+${request.status}
+</div>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="approve-btn"
+onclick="approvePayout(${index})">
+Approve
+</button>
+
+<button class="reject-btn"
+onclick="rejectPayout(${index})">
+Reject
+</button>
+
+<button class="paid-btn"
+onclick="markPaid(${index})">
+Mark Paid
+</button>
+
+<button class="remove-btn"
+onclick="removePayout(${index})">
+Remove
+</button>
+
+</div>
+
+</div>
+`;
+
+payoutList.appendChild(card);
+
+});
+
+}
+
+function approvePayout(index){
+
+payoutRequests[index].status =
+"Approved";
+
+localStorage.setItem(
+"payoutRequests",
+JSON.stringify(payoutRequests)
+);
+
+showPayouts(false);
+}
+
+function rejectPayout(index){
+
+payoutRequests[index].status =
+"Rejected";
+
+localStorage.setItem(
+"payoutRequests",
+JSON.stringify(payoutRequests)
+);
+
+showPayouts(false);
+}
+
+function markPaid(index){
+
+payoutRequests[index].status =
+"Paid";
+
+localStorage.setItem(
+"payoutRequests",
+JSON.stringify(payoutRequests)
+);
+
+showPayouts(false);
+}
+
+function removePayout(index){
+
+payoutRequests.splice(index,1);
+
+localStorage.setItem(
+"payoutRequests",
+JSON.stringify(payoutRequests)
+);
+
+showPayouts(false);
+}
+
+function clearAllPayouts(){
+
+if(confirm("Remove all payout requests?")){
+
+payoutRequests = [];
+
+localStorage.setItem(
+"payoutRequests",
+JSON.stringify(payoutRequests)
+);
+
+showPayouts(false);
+
+}
+
+}
+
+showPayouts(true);
+
+</script>
+
+</body>
+</html>
